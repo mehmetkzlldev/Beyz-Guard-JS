@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VakitLik - Casual Base Defense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Top Bar UI -->
+        <div id="top-bar">
+            <div class="stat">
+                <span class="stat-icon">💰</span>
+                <span id="gold-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">❤️</span>
+                <span id="base-hp">160</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">💀</span>
+                <span id="kills">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-icon">⚡</span>
+                <span id="difficulty">1</span>
+            </div>
+            <div class="stat speed-toggle" id="speed-toggle">
+                <span class="stat-icon">🏃</span>
+                <span id="speed-value">1x</span>
+            </div>
+        </div>
+        
+        <!-- Right Panel - Build Menu -->
+        <div id="build-panel">
+            <h3>İnşaat</h3>
+            <div class="build-option" data-type="tower">
+                <div class="build-icon">🗼</div>
+                <div class="build-info">
+                    <span class="build-name">Kule</span>
+                    <span class="build-cost">💰 35</span>
+                </div>
+                <div class="build-key">[1]</div>
+            </div>
+            <div class="build-option" data-type="wall">
+                <div class="build-icon">🧱</div>
+                <div class="build-info">
+                    <span class="build-name">Duvar</span>
+                    <span class="build-cost">💰 25</span>
+                </div>
+                <div class="build-key">[2]</div>
+            </div>
+            <div class="selected-indicator" id="selected-build">
+                Seçili: <span id="selected-type">Yok</span>
+            </div>
+            
+            <hr>
+            <h3>Hero Yükseltme</h3>
+            <div class="upgrade-option" data-upgrade="damage">
+                <span class="upgrade-name">Hasar +10%</span>
+                <span class="upgrade-cost" id="upgrade-damage-cost">💰 50</span>
+            </div>
+            <div class="upgrade-option" data-upgrade="fireRate">
+                <span class="upgrade-name">Ateş Hızı +8%</span>
+                <span class="upgrade-cost" id="upgrade-fireRate-cost">💰 50</span>
+            </div>
+            <div class="upgrade-option" data-upgrade="range">
+                <span class="upgrade-name">Menzil +6%</span>
+                <span class="upgrade-cost" id="upgrade-range-cost">💰 50</span>
+            </div>
+        </div>
+        
+        <!-- Tip Box -->
+        <div id="tip-box">
+            💡 İpucu: [WASD] Hareket, [1] Kule, [2] Duvar, slota tıkla. [SPACE] Duraklat, [F] Hız.
+        </div>
+        
+        <!-- Debug Toggle -->
+        <div id="debug-toggle">
+            <label>
+                <input type="checkbox" id="debug-checkbox"> Debug
+            </label>
+        </div>
+        
+        <!-- Game Over Overlay -->
+        <div id="game-over" class="hidden">
+            <div class="game-over-content">
+                <h1>OYUN BİTTİ</h1>
+                <div class="final-stats">
+                    <p>⏱️ Hayatta Kalma: <span id="final-time">0</span>s</p>
+                    <p>💀 Toplam Öldürme: <span id="final-kills">0</span></p>
+                    <p>💰 Toplam Altın: <span id="final-gold">0</span></p>
+                </div>
+                <button id="restart-btn">YENİDEN BAŞLA</button>
+            </div>
+        </div>
+        
+        <!-- Pause Overlay -->
+        <div id="pause-overlay" class="hidden">
+            <div class="pause-content">
+                <h1>DURAKLATILDI</h1>
+                <p>Devam etmek için [SPACE] bas</p>
+            </div>
+        </div>
+        
+        <!-- Tooltip -->
+        <div id="tooltip" class="hidden"></div>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
+

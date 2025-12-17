@@ -1,0 +1,400 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Game';
+    src: local('Segoe UI'), local('Arial');
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 1200px;
+    height: 700px;
+    background: #0a0a12;
+    border-radius: 12px;
+    box-shadow: 
+        0 0 40px rgba(79, 172, 254, 0.3),
+        inset 0 0 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Top Bar */
+#top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 30px;
+    border-bottom: 2px solid rgba(79, 172, 254, 0.3);
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.stat-icon {
+    font-size: 20px;
+}
+
+#gold-value {
+    color: #ffd700;
+}
+
+#base-hp {
+    color: #ff6b6b;
+}
+
+#kills {
+    color: #a29bfe;
+}
+
+#difficulty {
+    color: #fd79a8;
+}
+
+.speed-toggle {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.2s;
+}
+
+.speed-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#speed-value {
+    color: #00cec9;
+}
+
+/* Build Panel */
+#build-panel {
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    width: 180px;
+    background: linear-gradient(180deg, rgba(20, 20, 35, 0.95) 0%, rgba(15, 15, 25, 0.95) 100%);
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+#build-panel h3 {
+    color: #4facfe;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#build-panel hr {
+    border: none;
+    border-top: 1px solid rgba(79, 172, 254, 0.2);
+    margin: 15px 0;
+}
+
+.build-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.build-option:hover {
+    background: rgba(79, 172, 254, 0.15);
+    border-color: rgba(79, 172, 254, 0.4);
+}
+
+.build-option.selected {
+    background: rgba(79, 172, 254, 0.25);
+    border-color: #4facfe;
+}
+
+.build-icon {
+    font-size: 24px;
+}
+
+.build-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.build-name {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.build-cost {
+    color: #ffd700;
+    font-size: 12px;
+}
+
+.build-key {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+}
+
+.selected-indicator {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+#selected-type {
+    color: #4facfe;
+    font-weight: 600;
+}
+
+/* Upgrade Options */
+.upgrade-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.upgrade-option:hover {
+    background: rgba(102, 126, 234, 0.2);
+    border-color: rgba(102, 126, 234, 0.4);
+}
+
+.upgrade-name {
+    color: #ddd;
+    font-size: 11px;
+}
+
+.upgrade-cost {
+    color: #ffd700;
+    font-size: 11px;
+}
+
+/* Tip Box */
+#tip-box {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    max-width: 350px;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.8);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    border-radius: 8px;
+    border-left: 3px solid #4facfe;
+    transition: opacity 0.5s;
+}
+
+#tip-box.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Debug Toggle */
+#debug-toggle {
+    position: absolute;
+    bottom: 15px;
+    right: 200px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+#debug-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+#debug-toggle input {
+    cursor: pointer;
+}
+
+/* Game Over Overlay */
+#game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+#game-over.hidden {
+    display: none;
+}
+
+.game-over-content {
+    text-align: center;
+    color: #fff;
+}
+
+.game-over-content h1 {
+    font-size: 48px;
+    color: #ff6b6b;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+}
+
+.final-stats {
+    margin-bottom: 30px;
+}
+
+.final-stats p {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #ddd;
+}
+
+.final-stats span {
+    color: #4facfe;
+    font-weight: 700;
+}
+
+#restart-btn {
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#restart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+}
+
+/* Pause Overlay */
+#pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 90;
+}
+
+#pause-overlay.hidden {
+    display: none;
+}
+
+.pause-content {
+    text-align: center;
+    color: #fff;
+}
+
+.pause-content h1 {
+    font-size: 42px;
+    color: #4facfe;
+    margin-bottom: 15px;
+}
+
+.pause-content p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Tooltip */
+#tooltip {
+    position: absolute;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    font-size: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(79, 172, 254, 0.5);
+    pointer-events: none;
+    z-index: 50;
+    white-space: nowrap;
+}
+
+#tooltip.hidden {
+    display: none;
+}
+
+/* Base HP Warning Animation */
+@keyframes baseWarning {
+    0%, 100% { color: #ff6b6b; }
+    50% { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+}
+
+#base-hp.warning {
+    animation: baseWarning 0.5s infinite;
+}
+
+/* Gold Popup Animation */
+@keyframes goldPopup {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-30px); }
+}
+
+.gold-popup {
+    position: absolute;
+    color: #ffd700;
+    font-size: 14px;
+    font-weight: 700;
+    pointer-events: none;
+    animation: goldPopup 0.8s forwards;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
